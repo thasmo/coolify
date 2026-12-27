@@ -1,0 +1,22 @@
+# documentation: https://docs.imgproxy.net
+# slogan: Fast and secure server for resizing, processing and converting images on the fly.
+# category: media
+# tags: image,resize,convert,optimization,webp,avif,thumbnail
+# logo: svgs/imgproxy.svg
+# port: 8080
+
+services:
+  imgproxy:
+    image: ghcr.io/imgproxy/imgproxy:v4.0.28
+    environment:
+      - SERVICE_URL_IMGPROXY_8080
+      - IMGPROXY_KEY=${SERVICE_HEX_64_KEY}
+      - IMGPROXY_SALT=${SERVICE_HEX_64_SALT}
+      - IMGPROXY_ALLOWED_SOURCES=${IMGPROXY_ALLOWED_SOURCES:-}
+      - IMGPROXY_BASE_URL=${IMGPROXY_BASE_URL:-}
+      - IMGPROXY_MAX_SRC_RESOLUTION=${IMGPROXY_MAX_SRC_RESOLUTION:-50}
+    healthcheck:
+      test: ["CMD", "imgproxy", "health"]
+      interval: 5s
+      timeout: 10s
+      retries: 5
